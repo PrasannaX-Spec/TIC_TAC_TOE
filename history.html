@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Match History</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Match History</h1>
+    <div><a class="link" href="index.html">Back to Game</a></div>
+    <div id="matches"></div>
+
+    <!-- Footer -->
+    <div class="footer" style="margin-top:16px">
+      Created by <strong>Prasanna Kulkarni</strong> | 
+      <a href="mailto:01fe24ica005@kletech.ac.in">01fe24ica005@kletech.ac.in</a>
+    </div>
+  </main>
+
+  <script>
+    async function loadMatches(){
+      const res = await fetch('api/api.php?action=read');
+      const rows = await res.json();
+      const container = document.getElementById('matches');
+      if(!rows || rows.length === 0) {
+        container.innerHTML = '<p>No matches yet.</p>';
+        return;
+      }
+
+      container.innerHTML = rows.map(r => {
+        // Determine winner name
+        let winnerName;
+        if(r.winner === 'X') winnerName = r.player_x;
+        else if(r.winner === 'O') winnerName = r.player_o;
+        else winnerName = 'Tie';
+
+        return `
+        <div class="match-card" data-id="${r.id}">
+          <div><strong>${r.player_x}</strong> vs <strong>${r.player_o}</strong></div>
+          <div>Winner: <span class="winner">${winnerName}</span></div>
+          <div>When: ${new Date(r.created_at).toLocaleString()}</div>
+          <div style="margin-top:8px">
+            <button class="editBtn">Edit</button>
+            <button class="delBtn">Delete</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      // Delete match
+      document.querySelectorAll('.delBtn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const id = e.target.closest('.match-card').dataset.id;
+          if(!confirm('Delete this match?')) return;
+          await fetch('api/api.php?action=delete&id=' + id, { method: 'DELETE' });
+          loadMatches();
+        });
+      });
+
+      // Edit winner
+      document.querySelectorAll('.editBtn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const card = e.target.closest('.match-card');
+          const id = card.dataset.id;
+          const currentWinner = card.querySelector('.winner').textContent;
+          const winnerInput = prompt('Enter winner (X / O / Tie):', currentWinner);
+          if(winnerInput === null) return;
+          await fetch('api/api.php?action=update', {
+            method: 'PUT',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ id: id, winner: winnerInput, notes: '' })
+          });
+          loadMatches();
+        });
+      });
+    }
+
+    loadMatches();
+  </script>
+</body>
+</html>

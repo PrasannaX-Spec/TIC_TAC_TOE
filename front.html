@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome — Tic Tac Toe</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      background: #000; /* black background */
+      color: #ff00ff; /* neon pink default text */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+      animation: neonGlow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonGlow {
+      from { text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 15px #ff00ff; }
+      to { text-shadow: 0 0 20px #ff69ff, 0 0 40px #ff69ff, 0 0 60px #ff69ff; }
+    }
+
+    .play-btn {
+      padding: 20px 50px;
+      font-size: 26px;
+      color: #000;
+      background: #00ffff; /* neon cyan button */
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 5px #00ffff;
+      font-weight: bold;
+    }
+
+    .play-btn:hover {
+      background: #00cccc;
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .footer a { color: #00ffff; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Tic Tac Toe</h1>
+  <button class="play-btn" onclick="location.href='index.html'">PLAY</button>
+
+  <div class="footer">
+    Created by <strong>Prasanna Kulkarni</strong> | 
+    <a href="mailto:01fe24ica005@kletech.ac.in">01fe24ica005@kletech.ac.in</a>
+  </div>
+</body>
+</html>
